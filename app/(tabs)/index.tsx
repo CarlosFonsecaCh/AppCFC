@@ -1,98 +1,150 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
+import { signOut } from 'firebase/auth';
+import {
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View
+} from 'react-native';
+import { auth } from '../../firebaseConfig';
+export default function Home() {
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+  const handleLogout = async () => {
+    await signOut(auth);
+    router.replace('/login');
+  };
 
-export default function HomeScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <View style={styles.container}>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      {/* 🔴 HEADER */}
+      <View style={styles.header}>
+        <Text style={styles.title}>CFC</Text>
+
+<TouchableOpacity
+  onPress={() => router.push('/profile')}
+  style={styles.profileBtn}
+>
+  <Ionicons name="person-circle-outline" size={32} color="#d90000" />
+</TouchableOpacity>
+<TouchableOpacity
+ onPress={async () => {
+    await auth.signOut();
+    router.replace('/login');
+  }}
+  >
+  <Ionicons name="power" size={32} color="#d90000" />
+</TouchableOpacity>
+      </View>
+
+      {/* 📊 CARD PRINCIPAL */}
+      <View style={styles.mainCard}>
+        <Text style={styles.mainTitle}>Tu progreso</Text>
+        <Text style={styles.mainNumber}>+35%</Text>
+        <Text style={styles.mainSub}>Esta semana</Text>
+      </View>
+
+      {/* 🧾 CARDS */}
+      <View style={styles.grid}>
+
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Rutinas</Text>
+          <Text style={styles.cardValue}>3 activas</Text>
+        </View>
+
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Calorías</Text>
+          <Text style={styles.cardValue}>1200 kcal</Text>
+        </View>
+
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Peso</Text>
+          <Text style={styles.cardValue}>70 kg</Text>
+        </View>
+
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Tiempo</Text>
+          <Text style={styles.cardValue}>45 min</Text>
+        </View>
+
+      </View>
+
+    
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
+  container: {
+    flex: 1,
+    backgroundColor: '#0f0f0f',
+    padding: 20,
+    paddingTop: 60
+  },
+  header: {
     flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+    justifyContent: 'space-between',
+    marginBottom: 20
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  title: {
+    color: 'white',
+    fontSize: 28,
+    fontWeight: 'bold'
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  profile: {
+    color: '#d90000',
+    fontSize: 16
   },
+  mainCard: {
+    backgroundColor: '#d90000',
+    padding: 25,
+    borderRadius: 25,
+    marginBottom: 20
+  },
+  mainTitle: {
+    color: 'white'
+  },
+  mainNumber: {
+    color: 'white',
+    fontSize: 28,
+    fontWeight: 'bold'
+  },
+  mainSub: {
+    color: '#ffd6d6'
+  },
+  grid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between'
+  },
+  card: {
+    backgroundColor: '#1c1c1e',
+    width: '48%',
+    padding: 20,
+    borderRadius: 20,
+    marginBottom: 15
+  },
+  cardTitle: {
+    color: '#aaa'
+  },
+  cardValue: {
+    color: 'white',
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginTop: 5
+  },
+  logout: {
+    marginTop: 20,
+    backgroundColor: '#ff3b30',
+    padding: 15,
+    borderRadius: 15,
+    alignItems: 'center'
+  },
+  profileBtn: {
+  backgroundColor: '#1c1c1e',
+  padding: 5,
+  borderRadius: 50
+}
+
 });
